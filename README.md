@@ -101,7 +101,12 @@ Lowgrade_Mobile_Cheatsheet/
 │   │   ├── 11_common_widgets_reference.html         # Bảng tra cứu Colors, Icons và Widget parameters
 │   │   └── 12_run_flow_architecture_guide.html      # Hướng dẫn cố định Port Web 8080 & sơ đồ luồng dữ liệu
 │   │
-│   ├── 04_giai_de_mau_1/          # [Nhóm 4] Hướng Dẫn Giải Đề Mẫu Chi Tiết (Art Gallery Manager)
+│   ├── 04_cong_cu/                 # [Nhóm 4] Code Generator & Công cụ (Tự động sinh mã mẫu)
+│   │   ├── 01_main_code_generator.html  # Bước 1: Gen mã mẫu lib/main.dart & Chọn màn hình khởi động
+│   │   ├── 02_gen_model_from_fields.html # Bước 2: Tạo nhiều Model (trường + kiểu dữ liệu + private) & gen mã mẫu
+│   │   └── 03_gen_database_helper.html  # Bước 3 & 4: Gen DatabaseHelper (nhiều bảng) + Auth + Provider tương tác database
+│   │
+│   ├── 05_giai_de_mau/             # [Nhóm 5] Hướng Dẫn Giải Đề Mẫu Chi Tiết (Art Gallery Manager)
 │   │   ├── 01_setup_project_libraries.html          # Bước 1: Khởi tạo dự án và khai báo thư viện
 │   │   ├── 02_data_models.html                      # Bước 2: Phân tích đề & xây dựng UserModel, ArtworkModel
 │   │   ├── 03_database_helper.html                  # Bước 3: DatabaseHelper, Seeding dữ liệu mẫu ban đầu

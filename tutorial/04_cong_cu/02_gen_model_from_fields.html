@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bước 2: Gen Mã Mẫu Model (Data Model) Từ Danh Sách Trường - Flutter & Dart Cheatsheet</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <aside class="sidebar"></aside>
+
+  <div class="main-wrapper">
+    <header class="topbar">
+      <div class="topbar-info">
+        <span class="pill pill-blue">04_cong_cu</span>
+        <span class="pill pill-green">Bước 2: Gen mã mẫu Model</span>
+        <span class="pill pill-purple">Data Model &amp; Code Generator</span>
+      </div>
+      <div>
+        <a href="01_main_code_generator.html" class="copy-btn" style="text-decoration:none;">&larr; Bước 1: Gen mã mẫu main.dart</a>
+        <a href="../index.html" class="copy-btn" style="text-decoration:none; margin-left:8px;">Trang chủ &rarr;</a>
+      </div>
+    </header>
+
+    <main class="content-container">
+      <div class="section-header">
+        <h2>Bước 2: Gen Mã Mẫu Model (Data Model) Từ Danh Sách Trường &amp; Private</h2>
+        <p>Đây là <strong>mảnh ghép tiếp theo</strong> của nhóm <strong>04_cong_cu (Code Generator)</strong>: giúp người học <strong>tự gen ra mã mẫu cho Model</strong> (Data Model) dựa trên danh sách các trường (fields) vừa nhập, kèm theo chọn <strong>private</strong> cho từng trường.</p>
+        <p>Từ các mẫu đã có trong source project (<code>source_pe/lib/models/user_model.dart</code> với <code>UserModel</code> và <code>source_pe/lib/models/item_example.dart</code> với <code>ItemModel</code>), Code Generator sẽ tự động sinh ra toàn bộ: các thuộc tính <code>final</code>, Constructor, <code>toMap()</code>, <code>fromMap()</code> và <code>copyWith()</code>.</p>
+      </div>
+
+      <!-- ===================== MỤC LỤC TRANG ===================== -->
+      <div class="card" style="margin-bottom: 28px;">
+        <div class="card-title">Nội dung bài học gồm 2 phần chi tiết:</div>
+        <ul style="margin-left: 20px; line-height: 2;">
+          <li><a href="#sec-1" style="color:var(--accent-blue);">1. Tạo Nhiều Model &amp; Thêm Trường Cho Từng Model</a></li>
+          <li><a href="#sec-2" style="color:var(--accent-blue);">2. Mã Code Sinh Ra Của Tất Cả Model</a></li>
+        </ul>
+      </div>
+
+      <!-- ===================== PHẦN 1 ===================== -->
+      <h3 id="sec-1">1. Tạo Nhiều Model &amp; Thêm Trường Cho Từng Model</h3>
+
+      <p>Nhập tên model (VD: <code>ItemModel</code>, <code>UserModel</code>, <code>ProductModel</code>) rồi bấm <strong>🆕 Tạo Model</strong>. Mỗi model hiện thành 1 card riêng: nhập tên trường, chọn kiểu dữ liệu, tích <strong>Private</strong> nếu cần rồi bấm <strong>➕ Thêm Trường</strong>. Có thể tạo bao nhiêu model tùy ý.</p>
+
+      <div class="card" style="margin-bottom: 16px;">
+        <div class="card-title">2.1. Tạo Model &amp; Thêm Trường</div>
+        <div class="gen-actions">
+          <input type="text" id="model-create-name-input" placeholder="VD: ItemModel, UserModel"
+                 style="padding:8px 12px; border-radius:6px; border:1px solid var(--border-color); background:var(--bg-secondary); color:var(--text-primary);" />
+          <button type="button" class="gen-btn" onclick="createModel()">🆕 Tạo Model</button>
+          <button type="button" class="gen-btn" onclick="generateModelCode()">🧬 Sinh mã Model</button>
+        </div>
+        <div id="models-list" style="margin-top:10px;">
+          <p style="margin:0; opacity:0.8;">Chưa có model nào — hãy nhập tên model và bấm nút <strong>🆕 Tạo Model</strong>.</p>
+        </div>
+        <p>Trạng thái: <span id="generated-model-status">Chưa sinh mã</span></p>
+      </div>
+
+      <!-- ===================== PHẦN 2 ===================== -->
+      <h3 id="sec-2">2. Mã Code Sinh Ra Của Tất Cả Model</h3>
+
+      <p>Bấm nút <strong>🧬 Sinh mã Model</strong> để Code Generator sinh mã cho <strong>tất cả model</strong> đã tạo. Mỗi model là 1 class riêng, kèm đường dẫn file tương ứng. Sau đó dùng nút <strong>Copy Toàn Bộ File</strong> để sao chép.</p>
+
+      <div class="code-wrapper" id="generated-model-code">
+        <button class="copy-btn" onclick="copyCode(this)">Copy Toàn Bộ File</button>
+        <pre><code>// lib/models/generated_model.dart - Toan bo ma mau sinh ra tu Code Generator Model
+class GeneratedModel {
+  final int? id;
+
+  final String _username;
+  final String _email;
+  final String _password;
+
+  GeneratedModel({
+    this.id,
+    required this._username,
+    required this._email,
+    required this._password,
+  });
+
+  Map<String, dynamic> toMap() {
+    final map = <String, dynamic>{
+      "username": _username,
+      "email": _email,
+      "password": _password,
+    };
+    if (id != null) map["id"] = id;
+    return map;
+  }
+
+  factory GeneratedModel.fromMap(Map<String, dynamic> map) {
+    return GeneratedModel(
+      id: map["id"] as int?,
+      _username: (map["_username"] ?? "") as String,
+      _email: (map["_email"] ?? "") as String,
+      _password: (map["_password"] ?? "") as String,
+    );
+  }
+
+  GeneratedModel copyWith({
+    int? id,
+    String? _username,
+    String? _email,
+    String? _password,
+  }) {
+    return GeneratedModel(
+      id: id ?? this.id,
+      _username: _username ?? this._username,
+      _email: _email ?? this._email,
+      _password: _password ?? this._password,
+    );
+  }
+}</code></pre>
+      </div>
+
+      <div class="callout success">
+        <strong>CHÚC MỪNG BẠN!</strong>
+        <p>Bạn đã hoàn thành <strong>mục tiếp theo</strong> của nhóm <strong>04_cong_cu (Code Generator)</strong>: Sinh ra được mã mẫu Model từ danh sách trường + private.</p>
+      </div>
+
+    </main>
+  </div>
+  <script src="../layout/search-index.js"></script>
+  <script src="../layout/sidebar.js"></script>
+  <script src="../common.js"></script>
+</body>
+</html>
