@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bước 3 &amp; 4: Gen DatabaseHelper, Auth &amp; Provider (Code Generator) - Flutter &amp; Dart Cheatsheet</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <aside class="sidebar"></aside>
+
+  <div class="main-wrapper">
+    <header class="topbar">
+      <div class="topbar-info">
+        <span class="pill pill-blue">04_cong_cu</span>
+        <span class="pill pill-green">Bước 3 &amp; 4: DatabaseHelper · Auth · Provider</span>
+        <span class="pill pill-purple">DatabaseHelper &amp; Code Generator</span>
+      </div>
+      <div>
+        <a href="02_gen_model_from_fields.html" class="copy-btn" style="text-decoration:none;">&larr; Bước 2: Gen mã mẫu Model</a>
+        <a href="../index.html" class="copy-btn" style="text-decoration:none; margin-left:8px;">Trang chủ &rarr;</a>
+      </div>
+    </header>
+
+    <main class="content-container">
+      <div class="section-header">
+        <h2>Bước 3 &amp; 4: Gen Mã Mẫu <code>DatabaseHelper</code>, Auth &amp; Provider</h2>
+        <p>Đây là <strong>mảnh ghép tiếp theo</strong> của nhóm <strong>04_cong_cu (Code Generator)</strong>: giúp người học <strong>tự gen ra mã mẫu cho class <code>DatabaseHelper</code></strong> từ <strong>tên database</strong>, <strong>số version</strong>, <strong>các bảng</strong> và <strong>các field</strong> của từng bảng.</p>
+        <p>Từ source project (<code>source_pe/lib/utils/database_helper.dart</code>), Code Generator sẽ tự sinh ra toàn bộ: khởi tạo database, version, tạo bảng, các phương thức CRUD... sau đó nếu tích <strong>tick "Mở khóa bảng cho User"</strong> thì tự sinh thêm bộ hàm <strong>Login / Register / Check User</strong>. Ở <strong>Bước 4</strong>, bạn đặt tên model và sinh <strong>Provider (Riverpod)</strong> dùng model của Bước 2 để gọi CRUD của DatabaseHelper ở Bước 3.</p>
+      </div>
+
+      <!-- ===================== MỤC LỤC TRANG ===================== -->
+      <div class="card" style="margin-bottom: 28px;">
+        <div class="card-title">Nội dung bài học gồm 2 phần chi tiết:</div>
+        <ul style="margin-left: 20px; line-height: 2;">
+          <li><a href="#sec-3" style="color:var(--accent-blue);">3. Nhập Version, Bảng Tự Sinh Từ Model &amp; Gen Code DatabaseHelper</a></li>
+          <li><a href="#sec-4" style="color:var(--accent-blue);">4. Gen Provider &amp; Mã Mẫu Sinh Ra</a></li>
+        </ul>
+      </div>
+
+      <!-- ===================== PHẦN 1 ===================== -->
+      <h3 id="sec-3">3. Nhập Version, Bảng Tự Sinh Từ Model &amp; Gen Code DatabaseHelper</h3>
+
+      <p>Nhập <strong>tên database</strong> (VD: <code>exam_app.db</code>) và <strong>số version</strong> (mặc định là <code>1</code>) cho database. Sau đó làm các việc với Code Generator:</p>
+
+      <div class="card" style="margin-bottom: 16px;">
+        <div class="card-title">3.1. Nhập Database Name &amp; Version</div>
+        <div class="gen-actions">
+          <input type="text" id="db-name-input" value="exam_app.db"
+                 placeholder="VD: exam_app.db"
+                 style="padding:8px 12px; border-radius:6px; border:1px solid var(--border-color); background:var(--bg-secondary); color:var(--text-primary);" />
+          <input type="number" id="db-version-input" value="1" min="1"
+                 style="padding:8px 12px; border-radius:6px; border:1px solid var(--border-color); background:var(--bg-secondary); color:var(--text-primary);" />
+          <span>Nhập tên database (VD: exam_app.db) &amp; số version (VD: 1, 2, 3...)</span>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom: 16px;">
+        <div class="card-title">3.2. Bảng &amp; Field Tự Động Sinh Từ Model (Bước 2)</div>
+        <div id="db-tables-list" style="margin-top:10px;">
+          <p style="margin:0; opacity:0.8;">Chưa có model nào — hãy tạo model ở <strong>Bước 2</strong> trước, bảng sẽ tự động sinh ra ở đây.</p>
+        </div>
+        <p><em>Mỗi model &rarr; 1 bảng (VD: <code>ItemModel</code> &rarr; <code>items</code>, <code>UserModel</code> &rarr; <code>users</code>). Field của model &rarr; cột trong bảng; mỗi bảng tự có <code>id</code> INTEGER KHÓA CHÍNH. Không cần nhập tay nữa.</em></p>
+      </div>
+
+      <p>Tích chọn <strong>checkbox "Mở khóa bảng cho User"</strong> để cho Code Generator tự động thêm vào DatabaseHelper các phương thức <strong>Login / Register / Check User</strong>. Sau đó bấm nút <strong>🧬 Gen Toàn Bộ DatabaseHelper</strong> để sinh code bao gồm cả phần Auth từ các trường của model User (hoặc model đầu tiên).</p>
+
+      <div class="card" style="margin-bottom: 16px;">
+        <div class="card-title">3.3. Nút Gen Toàn Bộ &amp; Nút Gen Auth</div>
+        <div class="gen-actions">
+          <label style="display:flex; align-items:center; gap:6px; margin-right:12px;">
+            <input type="checkbox" id="db-unlock-user" />
+            <span>Mở khóa bảng (users) cho phép đăng nhập / đăng ký / kiểm tra user</span>
+          </label>
+          <button type="button" class="gen-btn" onclick="generateDatabaseHelperCode()">🧬 Gen Toàn Bộ DatabaseHelper</button>
+          <button type="button" class="gen-btn" onclick="generateAuthCode()">🔐 Gen Auth (Login / Register / Check User)</button>
+        </div>
+        <p>Trạng thái DatabaseHelper: <span id="db-helper-status">Chưa sinh mã</span></p>
+        <p>Trạng thái Auth: <span id="generated-auth-status">Chưa sinh mã</span></p>
+      </div>
+
+      <!-- ===================== PHẦN 2 ===================== -->
+      <h3 id="sec-4">4. Gen Provider &amp; Mã Mẫu Sinh Ra</h3>
+
+      <p>Bấm các nút ở <strong>Bước 3.3</strong> phía trên để sinh mã DatabaseHelper/Auth. Sau đó chọn model và bấm <strong>🧬 Gen Provider</strong> ở <strong>Bước 4</strong> để sinh provider tương tác với database.</p>
+
+      <!-- ===================== BƯỚC 4: GEN PROVIDER ===================== -->
+      <div class="card" style="margin-bottom: 16px;">
+        <div class="card-title">4. Chọn Model &amp; Gen Provider (Tương Tác Database)</div>
+        <div class="gen-actions">
+          <select id="provider-model-select"
+                  style="padding:8px 12px; border-radius:6px; border:1px solid var(--border-color); background:var(--bg-secondary); color:var(--text-primary);">
+            <option value="">-- Chưa có model ở Bước 2 --</option>
+          </select>
+          <button type="button" class="gen-btn" onclick="generateProviderCode()">🧬 Gen Provider</button>
+        </div>
+        <p><em>Chọn model cần tạo Provider (danh sách lấy từ các model ở Bước 2). Chỉ sinh <strong>file provider</strong> — model đã có sẵn. Provider dùng <code>riverpod_annotation</code> + <code>part '.g.dart'</code> giống <code>source_pe/lib/providers/item_provider.dart</code>; chạy <code>dart run build_runner build</code> để sinh <code>.g.dart</code>.</em></p>
+        <p>Trạng thái: <span id="generated-provider-status">Chưa sinh mã</span></p>
+      </div>
+
+      <h4>Mã mẫu Provider (Bước 4)</h4>
+      <div class="code-wrapper" id="generated-provider-code">
+        <button class="copy-btn" onclick="copyCode(this)">Copy Toàn Bộ File</button>
+        <pre><code>// lib/providers/generated_provider.dart - Sinh từ Code Generator (Bước 4)
+import 'package:riverpod_annotation/riverpod_annotation.dart';
+import '../utils/database_helper.dart';
+import '../models/generated_model.dart';
+
+// Dòng bắt buộc: liên kết file sinh mã tự động (.g.dart)
+part 'generated_provider.g.dart';
+
+// Annotation @riverpod: tự động sinh ra generatedNotifierProvider
+@riverpod
+class GeneratedNotifier extends _$GeneratedNotifier {
+  // build() async: Riverpod tự quản lý trạng thái Loading/Error/Data
+  @override
+  Future&lt;List&lt;GeneratedModel&gt;&gt; build() async {
+    final rawData = await DatabaseHelper.instance.getAllItems();
+    return rawData.map((e) =&gt; GeneratedModel.fromMap(e)).toList();
+  }
+
+  // Thêm một GeneratedModel mới
+  Future&lt;void&gt; addItem(GeneratedModel item) async {
+    await DatabaseHelper.instance.insertItem(item.toMap());
+    ref.invalidateSelf();
+    await future;
+  }
+
+  // Cập nhật GeneratedModel theo ID
+  Future&lt;void&gt; updateItem(GeneratedModel item) async {
+    if (item.id == null) return;
+    await DatabaseHelper.instance.updateItem(item.id!, item.toMap());
+    ref.invalidateSelf();
+    await future;
+  }
+
+  // Xóa GeneratedModel theo ID
+  Future&lt;void&gt; deleteItem(int id) async {
+    await DatabaseHelper.instance.deleteItem(id);
+    ref.invalidateSelf();
+    await future;
+  }
+}
+</code></pre>
+      </div>
+
+      <h4>Mã mẫu DatabaseHelper (Bước 3)</h4>
+      <div class="code-wrapper" id="generated-db-code">
+        <button class="copy-btn" onclick="copyCode(this)">Copy Toàn Bộ File</button>
+        <pre><code>// lib/utils/database_helper.dart - Toan bo ma mau sinh ra tu Code Generator Database Helper
+class DatabaseHelper {
+  static const String _dbName = 'exam_app.db';
+  static const int _dbVersion = 1;
+  static final List<String> tableNames = ['items'];
+  static final DatabaseHelper instance = DatabaseHelper._internal();
+  DatabaseHelper._internal();
+
+  Database? _database;
+
+  Future<Database> get database async {
+    if (_database != null) return _database!;
+    _database = await _initDatabase();
+    return _database!;
+  }
+
+  Future<Database> _initDatabase() async {
+    if (kIsWeb) {
+      final dbFactory = databaseFactoryFfiWeb;
+      return await dbFactory.openDatabase(
+        _dbName,
+        options: OpenDatabaseOptions(
+          version: _dbVersion,
+          onCreate: _onCreate,
+        ),
+      );
+    } else {
+      final dbPath = await getDatabasesPath();
+      final path = join(dbPath, _dbName);
+      return await openDatabase(
+        path,
+        version: _dbVersion,
+        onCreate: _onCreate,
+      );
+    }
+  }
+
+  Future<void> _onCreate(Database db, int version) async {
+    // Tao cac bang duoc nhap trong Code Generator
+    // Tao bang: items
+    await db.execute('''
+      CREATE TABLE items (
+        id INTEGER PRIMARY KEY AUTOINCREMENT
+        title TEXT
+        subtitle TEXT
+        category TEXT
+        price TEXT
+      )
+    ''');
+  }
+
+  // =========================================================================
+  // CRUD TUẦN HÒA CHO CÁC BẢNG ĐƯỢC SINH
+  // =========================================================================
+  // CRUD cho bang: items
+  Future<List<Map<String, dynamic>>> getAllItems() async {
+    final db = await database;
+    return await db.query('items', orderBy: 'id DESC');
+  }
+
+  Future<int> insertItem(Map<String, dynamic> itemMap) async {
+    final db = await database;
+    return await db.insert(
+      'items',
+      itemMap,
+    );
+  }
+
+  Future<int> deleteItem(int id) async {
+    final db = await database;
+    return await db.delete(
+      'items',
+      where: 'id = ?',
+      whereArgs: [id],
+    );
+  }
+
+  Future<int> updateItem(int id, Map<String, dynamic> itemMap) async {
+    final db = await database;
+    return await db.update(
+      'items',
+      itemMap,
+      where: 'id = ?',
+      whereArgs: [id],
+    );
+  }
+
+  // =========================================================================
+  // BỘ HÀM AUTH: DÙNG KHI ĐÃ TÍCH "MỞ KHÓA BẢNG CHO USER"
+  // =========================================================================
+  // 1. Kiểm tra username đã tồn tại chưa (dùng cho Register)
+  Future<bool> isUsernameExists(String username) async {
+    final db = await database;
+    final res = await db.query(
+      'users',
+      where: 'username = ?',
+      whereArgs: [username.trim()],
+    );
+    return res.isNotEmpty;
+  }
+
+  // 2. Đăng ký user mới (ghi vào bảng users)
+  Future<int> registerUser(Map<String, dynamic> userMap) async {
+    final db = await database;
+    return await db.insert(
+      'users',
+      userMap,
+    );
+  }
+
+  // 3. Đăng nhập: trả về thông tin user nếu hợp lệ, null nếu sai
+  Future<Map<String, dynamic>?> loginUser(String username, String password) async {
+    final db = await database;
+    final res = await db.query(
+      'users',
+      where: 'username = ? AND password = ?',
+      whereArgs: [username.trim(), password.trim()],
+    );
+    if (res.isNotEmpty) return res.first;
+    return null;
+  }
+
+  // 4. Kiểm tra user có hợp lệ không (dùng cho Check User / Auth)
+  Future<bool> checkUser(String username, String password) async {
+    final db = await database;
+    final res = await db.query(
+      'users',
+      where: 'username = ?',
+      whereArgs: [username.trim()],
+    );
+    if (res.isEmpty) return false;
+    final user = res.first;
+    return user["password"] == password;
+  }
+}</code></pre>
+      </div>
+
+      <h4>Mã mẫu Auth</h4>
+      <div class="code-wrapper" id="generated-auth-code">
+        <button class="copy-btn" onclick="copyCode(this)">Copy Toàn Bộ File</button>
+        <pre><code>// lib/utils/auth_user.dart - Toan bo ma mau sinh ra tu Code Generator Auth (Login / Register / Check User)
+Future<Map<String, dynamic>?> loginUser(String username, String password) async {
+  final db = await DatabaseHelper.instance.database;
+  final res = await db.query(
+    'users',
+    where: 'username = ? AND password = ?',
+    whereArgs: [username.trim(), password.trim()],
+  );
+  if (res.isNotEmpty) return res.first;
+  return null;
+}
+
+Future<bool> checkUser(String username, String password) async {
+  final db = await DatabaseHelper.instance.database;
+  final res = await db.query(
+    'users',
+    where: 'username = ?',
+    whereArgs: [username.trim()],
+  );
+  if (res.isEmpty) return false;
+  final user = res.first;
+  return user["password"] == password;
+}
+
+Future<bool> isUsernameExists(String username) async {
+  final db = await DatabaseHelper.instance.database;
+  final res = await db.query(
+    'users',
+    where: 'username = ?',
+    whereArgs: [username.trim()],
+  );
+  return res.isNotEmpty;
+}
+
+Future<int> registerUser(Map<String, dynamic> userMap) async {
+  final db = await DatabaseHelper.instance.database;
+  return await db.insert(
+    'users',
+    userMap,
+  );
+}</code></pre>
+      </div>
+
+      <div class="callout tip">
+        <strong>GIẢI THÍCH THÔNG NGAY CODE:</strong>
+        <ul style="margin-top: 8px; margin-left: 20px; line-height: 1.9;">
+          <li><code>_dbName = ...</code> &rarr; Tên database mà bạn <strong>vừa nhập</strong> (VD: <code>exam_app.db</code>).</li>
+          <li><code>_dbVersion = ...</code> &rarr; Version database mà bạn <strong>vừa nhập</strong> (VD: 1, 2, 3...). Mỗi lần sửa cấu trúc bảng, phải <strong>tăng version</strong> lên để database tự migrate.</li>
+          <li><code>tableNames</code> &rarr; Danh sách các bảng (users, items, notes...) mà bạn <strong>vừa tạo</strong> bằng nút <strong>🆕 Tạo Bảng</strong>.</li>
+          <li><code>_onCreate</code> &rarr; Hàm tạo bảng tự động khi database mới được sinh &ndash; áp dụng thêm các <strong>field</strong> bạn nhập bằng nút <strong>➕ Thêm Field</strong> cho từng bảng tương ứng.</li>
+          <li><code>loginUser / registerUser / checkUser</code> &rarr; Bộ hàm <strong>Auth</strong> chỉ xuất hiện khi bạn <strong>tích "Mở khóa bảng cho User"</strong>.</li>
+        </ul>
+      </div>
+
+      <div class="callout warning">
+        <strong>LƯU Ý MIGRATION:</strong>
+        <p>Khi bạn <strong>thay đổi cấu trúc bảng</strong> (thêm/xóa column) và đã có database version cũ trên máy thật, phải <strong>tăng <code>_dbVersion</code></strong> lên số mới &rarr; SQLite sẽ tự động chạy <code>onUpgrade</code> để migrate.</p>
+      </div>
+
+      <div class="callout success">
+        <strong>CHÚC MỪNG BẠN!</strong>
+        <p>Bạn đã hoàn thành <strong>mục cuối cùng</strong> của nhóm <strong>04_cong_cu (Code Generator)</strong>: Sinh ra được mã mẫu <code>DatabaseHelper</code> với database + version tự nhập, bảng + field tự tạo và bộ hàm Auth khi mở khóa.</p>
+      </div>
+
+    </main>
+  </div>
+  <script src="../layout/search-index.js"></script>
+  <script src="../layout/sidebar.js"></script>
+  <script src="../common.js"></script>
+</body>
+</html>

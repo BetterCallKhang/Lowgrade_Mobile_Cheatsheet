@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bước 1: Gen Mã Mẫu main.dart (Code Generator) & Quyết Định Màn Hình Khởi Động - Flutter & Dart Cheatsheet</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <aside class="sidebar"></aside>
+
+  <div class="main-wrapper">
+    <header class="topbar">
+      <div class="topbar-info">
+        <span class="pill pill-blue">04_cong_cu</span>
+        <span class="pill pill-green">Bước 1: Gen mã mẫu main.dart</span>
+        <span class="pill pill-purple">Session Gate &amp; Code Generator</span>
+      </div>
+      <div>
+        <a href="../index.html" class="copy-btn" style="text-decoration:none;">&larr; Trang chủ</a>
+        <a href="../05_giai_de_mau/01_setup_project_libraries.html" class="copy-btn" style="text-decoration:none; margin-left:8px;">Bước 1. Khởi tạo dự án &amp; Thư viện dùng chung &rarr;</a>
+      </div>
+    </header>
+
+    <main class="content-container">
+      <div class="section-header">
+        <h2>Bước 1: Gen Mã Mẫu <code>lib/main.dart</code> (Code Generator) &ndash; Tự Sinh Hướng Dẫn Vào Login / Register / Home</h2>
+        <p>Đây là <strong>mảnh ghép đầu tiên</strong> của nhóm <strong>04_cong_cu (Code Generator)</strong>: giúp người học <strong>tự sinh ra mã mẫu cho file khởi động</strong> <code>lib/main.dart</code> dựa trên lự chọn màn hình khởi động (Login / Register / Home).</p>
+        <p>Trong đề thi PE, sau khi hoàn thành toàn bộ các Task về Session, file <code>lib/main.dart</code> chính là <strong>cổng phân luồng</strong> quyết định ứng dụng sẽ mở vào màn hình nào. Lúc này áp dụng <strong>Code Generator</strong>: thay vì viết 2-3 đoạn code riêng lẻ, toàn bộ code được <strong>tự gen (tự chọn)</strong> dựa trên <strong>tích lựa chọn</strong> của bạn. Có thể chọn bắt đầu ở <strong>Login</strong>, bắt đầu ở <strong>Register</strong>, hoặc đi thẳng vào <strong>Home</strong>.</p>
+      </div>
+
+      <!-- ===================== MỤC LỤC TRANG ===================== -->
+      <div class="card" style="margin-bottom: 28px;">
+        <div class="card-title">Nội dung bài học gồm 5 phần chi tiết:</div>
+        <ul style="margin-left: 20px; line-height: 2;">
+          <li><a href="#sec-1" style="color:var(--accent-blue);">1. Nguyên Tắc &amp; Mục Đích Của Code Generator Trong Entry Point</a></li>
+          <li><a href="#sec-2" style="color:var(--accent-blue);">2. Bắt Buộc <code>WidgetsFlutterBinding.ensureInitialized()</code></a></li>
+          <li><a href="#sec-3" style="color:var(--accent-blue);">3. Kiểm Tra Session &amp; Quyết Định Màn Hình Mở Đầu (<code>startAtHome</code>)</a></li>
+          <li><a href="#sec-4" style="color:var(--accent-blue);">4. Hai Nút Bắt Đầu &amp; Mã Code Sinh Ra Của <code>lib/main.dart</code></a></li>
+          <li><a href="#sec-5" style="color:var(--accent-blue);">5. Mặc Định Vào Home Khi Không Tích Bất Kỳ Nào</a></li>
+        </ul>
+      </div>
+
+      <!-- ===================== PHẦN 1 ===================== -->
+      <h3 id="sec-1">1. Nguyên Tắc &amp; Mục Đích Của Code Generator Trong Entry Point</h3>
+
+      <div class="def">
+        <span class="def-term">Code Generator là gì?</span>
+        <p>Code Generator ở đây là kỹ thuật <strong>sinh mã tự động</strong> cho luồng phân luồng màn hình khởi động của app: <em>"Đã đăng nhập thì vào Home, chưa đăng nhập thì vào Login, chưa đăng nhập thì chọn Register?"</em>. Tương tự như lệnh <code>riverpod_generator</code> tạo file <code>.g.dart</code> tự động sau khi cài đặt <code>@riverpod</code>, Code Generator này sẽ tự sinh ra đoạn code điều hướng (routing logic) phù hợp với lự chọn của người học.</p>
+      </div>
+
+      <div class="callout tip">
+        <strong>LY DO PHẢI CÓ CODE GENERATOR:</strong>
+        <p>Với các đề thi PE, luồng xác thực &amp; phân luồng màn hình thường bị chấm điểm rất nặng phần <em>"Entry Point &amp; Session Gatekeeper"</em>. Việc gen code theo lự chọn (Login / Register / Home) giúp sinh viên dễ dàng bật/tắt và hiểu rõ bản chất của từng bước điều hướng.</p>
+      </div>
+
+      <!-- ===================== PHẦN 2 ===================== -->
+      <h3 id="sec-2">2. Bắt Buộc <code>WidgetsFlutterBinding.ensureInitialized()</code></h3>
+
+      <div class="callout warning">
+        <strong>LƯU Ý SỐNG CÒN:</strong>
+        <p>Nếu bạn gọi bất kỳ hàm <code>async</code> nào (như <code>SessionService.isLoggedIn()</code> dùng SharedPreferences hoặc mở SQLite) <strong>bên trong hàm <code>main()</code> trước khi gọi <code>runApp()</code></strong>, bạn <strong>bắt buộc phải đặt dòng lệnh:</strong></p>
+        <div class="code-wrapper">
+          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+          <pre><code>WidgetsFlutterBinding.ensureInitialized();</code></pre>
+        </div>
+      </div>
+
+      <!-- ===================== PHẦN 3 ===================== -->
+      <h3 id="sec-3">3. Kiểm Tra Session &amp; Quyết Định Màn Hình Mở Đầu</h3>
+
+      <div class="def">
+        <span class="def-term">Cổng phân luồng (Session Gatekeeper)</span>
+        <p>Hàm <code>main()</code> sau khi <code>WidgetsFlutterBinding.ensureInitialized()</code> sẽ chạy async: <code>final bool isLoggedIn = await SessionService.isLoggedIn();</code></p>
+        <ul style="margin-left: 20px; margin-top: 8px; line-height: 1.8;">
+          <li>Nếu <code>isLoggedIn == true</code> (đã đăng nhập trước đó) &rarr; Gán <code>startAtHome = true</code> &rarr; Vào <strong>HomeScreen</strong>.</li>
+          <li>Nếu <code>isLoggedIn == false</code> (chưa đăng nhập) &rarr; Sinh code chọn màn hình khởi động: <strong>Login</strong> hoặc <strong>Register</strong>.</li>
+        </ul>
+      </div>
+
+      <!-- ===================== PHẦN 4 ===================== -->
+      <h3 id="sec-4">4. Hai Nút Bắt Đầu &amp; Mã Code Sinh Ra Của <code>lib/main.dart</code></h3>
+
+      <p>Giải thích cơ bản: Code Generator sẽ <strong>tự sinh ra mã code</strong> cho <code>lib/main.dart</code> dựa trên lựa chọn mà bạn <strong>tích (bấm) vào nút</strong> bên dưới đây. Khi bạn tích vào nút <strong>Login</strong>, <strong>Register</strong> hoặc <strong>Home</strong>, toàn bộ mã code phía dưới sẽ <strong>tự cập nhật</strong> cho khớp với lự chọn đó &ndash; bạn chỉ việc <strong>Copy</strong> (sao chép) thẳng vào file dự án của mình.</p>
+
+      <div class="gen-actions">
+        <button type="button" class="gen-btn" onclick="setMainCodeVariant('login')">🔘 Login</button>
+        <button type="button" class="gen-btn" onclick="setMainCodeVariant('register')">🔘 Register</button>
+        <button type="button" class="gen-btn" onclick="setMainCodeVariant('home')">🔘 Home</button>
+      </div>
+      <p>Chế độ hiện tại của Code Generator: <span id="main-code-variant-status">Vào thẳng Home</span></p>
+
+      <div class="code-wrapper" id="generated-main-code">
+        <button class="copy-btn" onclick="copyCode(this)">Copy Toàn Bộ File</button>
+        <pre><code>// lib/main.dart - Toan bo ma mau sinh ra tu Code Generator (Chọn: Vào thẳng Home – Bỏ qua Login/Register)
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'screens/home_screen.dart';
+import 'providers/theme_provider.dart';
+import 'utils/app_theme.dart';
+
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  runApp(
+    ProviderScope(
+      child: MyApp(
+        startAtHome: true, // ☑ Chọn: Vào thẳng Home – Bỏ qua Login/Register
+      ),
+    ),
+  );
+}
+
+class MyApp extends ConsumerWidget {
+  final bool startAtHome;
+
+  const MyApp({super.key, required this.startAtHome});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final themeMode = ref.watch(themeProvider);
+
+    return MaterialApp(
+      title: 'Art Gallery Manager',
+      debugShowCheckedModeBanner: false,
+      themeMode: themeMode,
+      theme: AppTheme.lightTheme,
+      darkTheme: AppTheme.darkTheme,
+      home: const HomeScreen(),
+    );
+  }
+}</code></pre>
+      </div>
+
+      <div class="callout tip">
+        <strong>GIẢI THÍCH THÔNG NGAY CODE:</strong>
+        <ul style="margin-top: 8px; margin-left: 20px; line-height: 1.9;">
+          <li><code>startAtHome == true</code> &rarr; Vào <code>HomeScreen()</code> (Đã đăng nhập / Không cần xác thực).</li>
+          <li><code>startAtRegister == true</code> &rarr; Sinh code chọn &rarr; Mở <code>RegisterScreen()</code> (Bắt đầu ở Register).</li>
+          <li><code>startAtRegister == false</code> &rarr; Sinh code chọn &rarr; Mở <code>LoginScreen()</code> (Bắt đầu ở Login).</li>
+        </ul>
+      </div>
+
+      <!-- ===================== PHẦN 5 ===================== -->
+      <h3 id="sec-5">5. Mặc Định Vào Home Khi Không Tích Bất Kỳ Nào</h3>
+
+      <div class="callout warning">
+        <strong>MẶC ĐỊNH &amp; HƯỚNG DẪN:</strong>
+        <p>Khi bạn <strong>không tích</strong> vào nút <strong>Login</strong> hoặc <strong>Register</strong> nào (hoặc bấm nút <strong>Home</strong>) &rarr; Code Generator sẽ <strong>tự gen về HomeScreen</strong> (vào <strong>Home</strong>) ngay khi khởi động app, đồng thời <strong>không cần import</strong> các màn hình Login/Register.</p>
+        <p>Vì vậy: nếu tích <strong>Login</strong> → Code tự cập nhật vào màn hình Login; tích <strong>Register</strong> → Code tự cập nhật vào màn hình Register; tích <strong>Home</strong> (hoặc không tích gì) → Code tự cập nhật vào thẳng <strong>Home</strong>.</p>
+      </div>
+
+      <div class="callout tip">
+        <strong>CHÚC MỪNG BẠN!</strong>
+        <p>Bạn đã hoàn thành <strong>mục đầu tiên</strong> của nhóm <strong>04_cong_cu (Code Generator)</strong>: Sinh ra được mã mẫu cho <code>lib/main.dart</code> với 2 nút lựa chọn (Login / Register) và nút Home đi thẳng vào Home.</p>
+      </div>
+
+    </main>
+  </div>
+  <script src="../layout/search-index.js"></script>
+  <script src="../layout/sidebar.js"></script>
+  <script src="../common.js"></script>
+</body>
+</html>
