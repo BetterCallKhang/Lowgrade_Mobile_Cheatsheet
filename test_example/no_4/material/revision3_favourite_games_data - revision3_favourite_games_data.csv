@@ -1,0 +1,15 @@
+# PRM393 - Revision 3 - Favourite Games - Sample Data (10 records),,,,,
+# Enter via Add Game screen; id is auto-generated.,,,,,
+# Rules: is_favorite = 1 => shown on Favourites tab | is_favorite = 0 => Home tab only,,,,,
+# rating: integer from 1 to 5,,,,,
+id,name,genre,rating,is_favorite,expected_tab
+1,Elden Ring,RPG,5,1,Favourites
+2,Celeste,Platformer,4,1,Favourites
+3,Stardew Valley,Simulation,5,1,Favourites
+4,Hollow Knight,Action,4,1,Favourites
+5,Minecraft,Sandbox,4,0,Home only
+6,Among Us,Party,3,0,Home only
+7,Cyberpunk 2077,RPG,3,0,Home only
+8,Hades,Roguelike,5,1,Favourites
+9,FIFA 24,Sports,3,0,Home only
+10,Portal 2,Puzzle,5,0,Home only
